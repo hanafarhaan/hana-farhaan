@@ -4,6 +4,23 @@
   box-sizing: border-box;
 }
 
+/* Numbers: Playfair Display defaults to old-style figures (3, 4, 5, 7 and 9 drop below the line).
+   Use full-height lining figures everywhere. Every rule sets type with the `font` shorthand, which
+   resets font-variant-numeric, hence !important. Numbers that tick or sit in columns also keep
+   equal digit widths. */
+*,
+*::before,
+*::after {
+  font-variant-numeric: lining-nums !important;
+}
+
+.cal__grid,
+.cal__grid *,
+.cd__num,
+.field__count {
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -22,7 +39,9 @@ body {
   min-width: 320px;
   background: var(--cream);
   color: var(--ink);
-  font: 400 16px/1.6 var(--sans);
+  font: 400 16px/1.6 var(--serif);
+  /* Only the weights loaded in index.html are used: never fake italic or bold. */
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;

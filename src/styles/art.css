@@ -136,11 +136,6 @@ span.seal-art > svg {
   overflow: visible;
 }
 
-.photo-ph__art--dress,
-.photo-ph__art--suit {
-  width: 50%;
-}
-
 .photo-ph__art--chandelier {
   width: 52%;
   margin-top: -18%;
@@ -151,29 +146,8 @@ span.seal-art > svg {
   bottom: 9%;
   left: 0;
   right: 0;
-  font: 500 9px/1 var(--sans);
+  font: 500 10px/1 var(--serif);
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: rgba(241, 228, 211, 0.55);
-}
-
-/* ---------- Closing flower ---------- */
-
-.closing__svg,
-.closing__img {
-  width: 100%;
-  height: auto;
-  transform-origin: 50% 88%;
-  will-change: transform;
-  filter: drop-shadow(0 18px 22px rgba(60, 8, 18, 0.28));
-  animation: sway 7s ease-in-out infinite alternate;
-}
-
-@keyframes sway {
-  from {
-    transform: rotate(-1.6deg);
-  }
-  to {
-    transform: rotate(1.6deg);
-  }
 }

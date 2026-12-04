@@ -95,12 +95,9 @@ In the name of Allah, the Most Gracious, the Most Merciful   (Jost, small, muted
 
 Hana & Farhaan                                (Pinyon Script, large, gold gradient)
 
-together with their families,
-request the pleasure of your presence
-at their engagement                           (Bodoni Moda italic)
-
-SUNDAY · 17 JANUARY 2027 · 7:00 PM            (Jost, tracked)
-BENGALURU
+together with our families,
+request your presence
+at our engagement                             (Bodoni Moda italic)
 
         ⌄  scroll                              (animated chevron)
 ```
@@ -146,15 +143,15 @@ Removed from the template: Good to know carousel, FAQ, drinks question, personal
 - Title: SAVE THE DATE.
 - A double-framed leather card covered by a **gold foil scratch layer** (canvas) reading *"Brush to reveal the date"*, *"WITH YOUR FINGER"*.
 - Brushing with a finger or mouse erases the foil with a soft round brush and gold flakes. When ~55% is cleared, the rest fades away and a gentle gold confetti burst plays.
-- Revealed: **17 · 01 · 2027** (Bodoni Moda, large), then *"at seven in the evening"*.
+- Revealed: **17 · 01 · 2027** (Bodoni Moda, large), then *"6:30 PM onwards"* (config `saveTheDateNote`). No section header.
 - An accessible underlined button *"Show the date without brushing"* reveals it instantly. It also works for keyboard and reduced-motion users.
 
 ### 4 · Mark the day: calendar and countdown (cream)
 - Title: MARK THE DAY.
 - A leather calendar box with a gold diamond at the top centre: `‹ JANUARY 2027 ›`, weekday header MO–SU, and a day grid. **17** is circled in gold with a soft pulse. The arrows can page months, and the view snaps back to January.
-- Line: *"Sunday, the seventeenth of January at seven in the evening"*.
-- **Live countdown:** DAYS · HOURS · MINUTES · SECONDS to `2027-01-17T19:00:00+05:30`, using the timezone from config. Digits roll or flip on change. When the time is reached, it is replaced with *"Today we celebrate · Alhamdulillah"*.
-- **ADD TO CALENDAR** (`btn--fill`) opens a small menu: Google Calendar link, or Apple/Outlook (downloads an `.ics`). Event: "Hana & Farhaan's Engagement", 7:00 PM to `[TBC: end time, default 11:00 PM]` IST, location = venue name and address.
+- Line: *"Sunday, the seventeenth of January at half past six in the evening"*.
+- **Live countdown:** DAYS · HOURS · MINUTES · SECONDS to `2027-01-17T18:30:00+05:30`, using the timezone from config. Digits roll or flip on change. When the time is reached, it is replaced with *"Today we celebrate · Alhamdulillah"*.
+- **ADD TO CALENDAR** (`btn--fill`) opens a small menu: Google Calendar link, or Apple/Outlook (downloads an `.ics`). Event: "Hana & Farhaan's Engagement", 6:30 PM to `[TBC: end time, default 11:00 PM]` IST, location = venue name and address.
 
 ### 5 · The evening: timeline (wine)
 - Title: THE EVENING.
@@ -163,11 +160,11 @@ Removed from the template: Good to know carousel, FAQ, drinks question, personal
 
 | Time | Title | Sub-line | Icon |
 |---|---|---|---|
-| 7:00 pm | GUESTS ARRIVE | Welcome mocktails | coupe glass |
-| 7:45 pm | RING CEREMONY | The moment we've waited for | rings |
-| 8:30 pm | FAMILY PHOTOGRAPHS | Smile, it's a celebration | camera |
-| 9:00 pm | DINNER | Dinner is served | cloche / dinner |
-| 10:30 pm | CELEBRATIONS CONTINUE | Late into the night | moon / sparkle |
+| 6:30 pm | GUESTS ARRIVE | — | coupe glass |
+| 7:00 pm | DUA | — | 🤲 shape as a gold line icon (hands joined at the centre) |
+| 7:30 pm | RING CEREMONY | — | rings |
+| 8:00 pm | FAMILY PHOTOGRAPHS | — | camera |
+| 8:30 pm | DINNER | — | cloche / dinner |
 
 - Icons are our own simple line SVGs (stroke = gold, 1.25 px).
 
@@ -176,7 +173,7 @@ Removed from the template: Good to know carousel, FAQ, drinks question, personal
 - **Arched venue photo** with a gold outline (placeholder `public/images/venue.webp` `[TBC]`), with a slow parallax zoom on scroll.
 - Venue name: **MUKTA, CHAMARA VAJRA** (Bodoni caps, wide tracking).
 - Address: *`[TBC: full address]`, Bengaluru* (italic).
-- *"Sunday, the seventeenth of January, from seven o'clock"*.
+- *"Sunday, the seventeenth of January, from half past six"*.
 - Buttons: **GET DIRECTIONS** (`btn--fill`, opens Google Maps directions to `config.mapsUrl` or `[TBC]`) and **ADD TO CALENDAR** (`btn`).
 - **Embedded Google Map** (iframe, lazy-loaded, desaturated cream style via CSS filter, with a custom wine pin overlay). It shows a styled placeholder card until `config.mapsEmbedUrl` / coordinates are filled.
 - **Getting there**: two columns with line icons and a centre divider:
@@ -192,19 +189,18 @@ Removed from the template: Good to know carousel, FAQ, drinks question, personal
   - **FOR HIM:** A sharp suit, bandhgala or sherwani; dark tones welcome.
   - **KINDLY AVOID:** `[TBC: e.g. all-white outfits]` (hide this block if left empty in config).
 
-### 8 · RSVP (cream, `#rsvp`)
+### 8 · RSVP (wine, `#rsvp`)
 - Title: WILL YOU JOIN US? Sub: *"Kindly reply at your earliest convenience"*.
 - Underlined fields (Jost labels uppercase, small):
   1. **YOUR FULL NAME** (required). Error: *"Please write your name so we know who replied"*.
-  2. **WILL YOU COME?** (required, styled radio cards): *Yes, I will be there* · *Sadly, I can't come* · *I'll reply a bit later*. Error: *"Please choose one option"*.
-  3. **PHONE OR WHATSAPP FOR REMINDERS** (optional, `tel`). Helper: *"Only for a reminder a week before and to share photos after"*.
-  4. **A WISH FOR THE COUPLE** (optional textarea, max 500 characters).
+  2. **WILL YOU COME?** (required, styled radio cards): *Yes, I will be there* · *Sadly, I can't come*. Error: *"Please choose one option"*.
+  3. **A WISH FOR THE COUPLE** (optional textarea, max 500 characters).
 - **SEND MY REPLY** (`btn--fill btn--wide`). While submitting, it shows a spinner and disabled state. On error: *"Something went wrong, please try again"*, and the form data is kept.
 - Duplicate guard: disable the button while sending; save `{name, reply, timestamp}` in `localStorage` after success.
 - **On success**, the form is replaced by:
-  - A thank-you line: *"Thank you for being a part of our happiness. We can't wait to celebrate with you!"* (or a gentle variant for "can't come" / "later").
+  - A thank-you line: *"Thank you for being a part of our happiness. We can't wait to celebrate with you!"* (or a gentle variant for "can't come").
   - A gold confetti burst (for "Yes" only).
-  - An **admit-one ticket**: a satin ticket with a perforated stub. It reads ADMIT · *[guest name]* · DATE 17.01.2027 · TIME 7 pm · PLACE Mukta, Chamara Vajra · DRESS CODE Cocktail, jewel tones, with "Hana & Farhaan" in script.
+  - An **admit-one ticket**: a satin ticket with a perforated stub. It reads ADMIT · *[guest name]* · DATE 17.01.2027 · TIME 6:30 pm · PLACE Mukta, Chamara Vajra · DRESS CODE Cocktail, jewel tones, with "Hana & Farhaan" in script.
   - **Save the ticket to my phone**: renders the ticket to PNG (canvas) and triggers a download / share sheet (`navigator.share` with a file where supported).
   - **Change my reply**: reopens the form pre-filled. Re-submitting sends a new row marked `update`.
 - Backend: **Google Sheets via Apps Script** (§5).
@@ -235,10 +231,10 @@ Removed from the template: Good to know carousel, FAQ, drinks question, personal
 
 **Architecture:** form → `fetch(POST)` → Google Apps Script Web App → appends a row to the Google Sheet.
 
-- Request: `Content-Type: text/plain;charset=utf-8` (avoids the CORS preflight). The body is JSON: `{ name, attendance, phone, wish, type: "new"|"update", userAgent }`.
-- Sheet `RSVP` columns: **A** Timestamp · **B** Guest name · **C** Attendance (`Yes` / `No` / `Later`) · **D** Phone · **E** Wish · **F** Type (`new`/`update`).
+- Request: `Content-Type: text/plain;charset=utf-8` (avoids the CORS preflight). The body is JSON: `{ name, attendance, wish, type: "new"|"update", userAgent }`.
+- Sheet `RSVP` columns: **A** Timestamp · **B** Guest name · **C** Attendance (`Yes` / `No`) · **D** Wish · **E** Type (`new`/`update`).
 - Apps Script (`apps-script/Code.gs`) must:
-  - Validate (name 1–100 characters; attendance in the allowed set; phone ≤ 20 characters `[0-9+ ()-]`; wish ≤ 500).
+  - Validate (name 1–100 characters; attendance in the allowed set; wish ≤ 500).
   - Strip leading `= + - @` so values can't be read as formulas, and trim everything.
   - Use `LockService` to prevent concurrent writes, then append the row.
   - Return JSON `{ ok: true }` or `{ ok: false, error }`.
@@ -261,7 +257,7 @@ export const eventConfig = {
   families: { bride: "[TBC]", groom: "[TBC]" },
 
   date: "2027-01-17",
-  startTime: "19:00",
+  startTime: "18:30",
   endTime: "23:00",            // [TBC]
   timezone: "Asia/Kolkata",
   utcOffset: "+05:30",
@@ -421,3 +417,17 @@ Built on `dev` from this spec. Where the implementation differs from the text ab
 - **Lighthouse (mobile, production build):** Performance 97 · Accessibility 100 · Best Practices 100 · SEO 100 (LCP 1.6 s, TBT 170 ms, CLS 0).
 - **Supplied artwork (2026-11-16):** the cream and maroon section backgrounds and the rose envelope came from the user's images (originals kept in `artwork-inbox/`). The backgrounds are full-resolution WebP (about 160 KB each), shown with `background-size: cover` and attached after page load. The rose is used as a single image: the letter rises from behind it and finishes tucked under the top petals, with extra blank paper at the bottom so no text is hidden. Colour tokens `--cream` and `--wine` were matched to the images' average colours. `start.bat` now serves on port 4173.
 - **Changes on 2026-11-18 (requested):** the opening cover's glitter backdrop was replaced with draped oxblood satin recreated in CSS from the user's reference (tapered diagonal folds, fine weave, slow sheen; no glitter), with a divider between the names and "Tap the seal". The user's ivory "H&F" wax seal (`seal-ivory.webp`, 43 KB) is used for every seal (cover, back of the letter, see you there, ticket and the saved ticket image) and as the favicon. Because it already carries the monogram, the coded monogram is no longer drawn on top of real seal artwork. The sticky "Reply to the invitation" bar and the "By car / By cab" notes were removed at the user's request. The glitter poster frame (`opening-poster.jpg`) is no longer used and was deleted.
+- **Changes on 2026-11-19 (requested):** the event now starts at **6:30 PM** (`startTime: "18:30"`); the draft schedule moved 30 minutes earlier to match, and spoken times read "half past six in the evening" / "from half past six". The stage after the curtains no longer shows the date, day or city, and its wording is now "together with our families, request your presence at our engagement". The back of the letter no longer shows the date. The save-the-date scratch card has no section header and reads "6:30 PM onwards" under the date. The venue section has only "Get directions" (its "Add to calendar" button was removed; the calendar section keeps one).
+- **Schedule update (2026-12-04, requested):** 6:30 Guests arrive · 7:00 Dua (new, 🤲-shaped gold line icon) · 7:30 Ring ceremony · 8:00 Family photographs · 8:30 Dinner. Sub-lines removed (they're now optional in config) and "Celebrations continue" dropped. Timeline times show as "7:00 pm" for consistency.
+- **Venue (2026-12-04, requested):** the date-and-time line under the address was removed; the section shows the name, address, "Get directions" and the map.
+- **Dress code removed (2026-12-04, requested):** the dress code section, its config, the outfit photo slots and the "Dress code" line on the ticket (page and saved image) were removed.
+- **Colour swap (2026-12-04, requested):** the RSVP is now on the maroon velvet (light text, gold radio cards, cream buttons, as in the template) and "See you there" is on cream (wine and gold text), keeping the white/red alternation after the dress code removal. Sequence: letter cream · save the date wine · calendar cream · evening wine · venue cream · RSVP wine · see you there cream · closing cream.
+- **RSVP simplified (2026-12-04, requested):** only two answers ("Yes, I will be there" / "Sadly, I can't come"); the phone / WhatsApp reminders field and the "I'll reply a bit later" option were removed, along with the Phone column in the sheet script.
+- **Final page (2026-12-04, requested):** the separate closing page (velvet rosette, thank-you, signature) was removed. "See you there" became the final page: arch photo + ivory seal, then "Thank you for being part of our story", *Hana & Farhaan*, "17th January 2027, Sunday", MUKTA, CHAMARA VAJRA, الْحَمْدُ لِلَّهِ and the "Watch the opening again" link.
+- **Unified font (2026-12-04, requested):** all text is now **Bodoni Moda** (upright, italic and spaced capitals for labels and buttons). **Pinyon Script** is kept only for the couple's names (*Hana & Farhaan*) and the H&F monogram; **Amiri** stays for the Arabic. Jost is no longer used or downloaded. Timeline times, the letter signature, the RSVP thank-you title and the guest name on the ticket moved from script to Bodoni italic. The smallest labels went up half a pixel or so for readability in Bodoni.
+- **Font change (2026-12-04, requested):** the whole invite now uses **Marcellus**, a clean Roman-inscription serif with a single upright weight. Italics and bolds were turned upright and `font-synthesis: none` prevents faked styles. **Pinyon Script** is used only for "Hana & Farhaan" on the first page (seal cover and stage), with a gold Marcellus "&"; everywhere else the names are Marcellus. **Amiri** stays for the Arabic. Bodoni Moda and Jost are no longer loaded. Section titles, the venue name and button lettering were resized for Marcellus' wider capitals.
+- **Couple photo (2026-12-04):** the final page's arch now shows the couple's own photo (pink outfits), given an editorial monochrome treatment in the invite's palette: wine-black shadows to warm cream highlights, gentle S-curve contrast, soft vignette and fine grain. It is cropped to the 3:4 arch and a wall socket was retouched out. Sources and the edited master are in `artwork-inbox/` (`couple-source-*.jpg`, `couple_edited.jpg`), published as `images/couple.webp` (134 KB). The ivory seal now overlaps the photo's bottom edge again; a generic `span.seal-art` rule had been pushing it below the arch.
+- **Couple photo, colour version (2026-12-04, requested):** replaced with the hills photo in natural colour. The edit brightens it overall, adds a soft fill light on the faces (it was backlit), warms it slightly to cut the blue haze, adds a touch of colour and clarity, and holds back the brightest sky. Cropped tighter to the 3:4 arch. Master: `artwork-inbox/couple_edited.jpg`; published `images/couple.webp` (43 KB).
+- **Couple photo, red glow (2026-12-04, requested):** replaced with the second hills photo (sunglasses on her head), in natural colour with red added around the couple. The bright sky was recoloured into a soft blush glow right behind their heads that deepens through rose into the invite's wine red at the arch edges, keeping the faint cloud texture. The distant hills take the same red as misty silhouettes; the frame edges get a light wine vignette and the deepest shadows a hint of wine. The couple themselves stay natural, with a little fill light on the faces and slightly warmer tones. Only sky connected to the open sky is recoloured, so faces, teeth and the backlit shirt are untouched. Cropped to the 3:4 arch with his hand fully in frame. Source `artwork-inbox/couple-source-hills2.jpg`, master `couple_edited.jpg`; the previous colour edit is kept as `couple-prev-hills-edit.jpg`. Published `images/couple.webp` (54 KB).
+- **Font change to Playfair Display (2026-12-04, requested):** all text that used Marcellus now uses **Playfair Display** (weights 400 and 500 from Google Fonts), including the scratch card prompt and the saved ticket image. **Pinyon Script** stays only for "Hana & Farhaan" on the first page and **Amiri** for the Arabic. Playfair defaults to old-style numerals (3, 4, 5, 7 and 9 drop below the line), so a global rule in `base.css` switches to full-height lining numerals; the calendar grid, countdown and wish counter also keep equal-width digits. That rule needs `!important` because the `font` shorthand used everywhere resets `font-variant-numeric`. The ticket image can't use CSS features on canvas, so `ticketToPng.ts` registers a copy of the page's latin Playfair face with lining figures. If that fails, or takes over 3 s, it falls back to the regular face. Small spaced-capital labels under 16 px (buttons, form labels, calendar weekdays, countdown labels, ticket labels and number, venue line and replay link on the final page, cover and scroll cues) moved to weight 500, because Playfair's fine hairlines made them faint. Headings and body text stay at 400.
+- **Calendar and scroll cue (2026-12-04, requested):** the line "Sunday, the seventeenth of January at half past six in the evening" under the calendar was removed from view. It stays as screen-reader-only text, since the calendar grid is hidden from screen readers. The "Scroll" cue on the first page is bolder: Playfair 600 at 12 px, full cream with a soft dark halo, and a thicker 22 px arrow. It now hops with the arrow, jumping about 11 px with a small rebound and then pausing, about every 1.7 s, after it fades in. Phones set to reduce motion still get no bounce. Playfair Display weight 600 was added to the font request for this.

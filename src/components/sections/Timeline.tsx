@@ -104,10 +104,10 @@ export default function Timeline() {
               <li key={it.time + it.title} className={`tl__item ${i % 2 ? "is-left" : "is-right"} ${i < lit ? "is-lit" : ""}`}>
                 <div className="tl__txt">
                   <time className="tl__time" dateTime={it.time}>
-                    {time12(it.time, { compact: true })}
+                    {time12(it.time)}
                   </time>
                   <b className="tl__title">{it.title}</b>
-                  <span className="tl__sub">{it.subtitle}</span>
+                  {it.subtitle && <span className="tl__sub">{it.subtitle}</span>}
                 </div>
                 <span
                   className="tl__badge"

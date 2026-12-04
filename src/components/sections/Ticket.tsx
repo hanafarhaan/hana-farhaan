@@ -26,10 +26,6 @@ export default function Ticket({ name }: { name: string }) {
             <dt>Place</dt>
             <dd>{c.venue.name}</dd>
           </div>
-          <div className="wide">
-            <dt>Dress code</dt>
-            <dd>{c.dressCode.ticketLabel}</dd>
-          </div>
         </dl>
       </div>
       <div className="ticket__perf" aria-hidden="true" />

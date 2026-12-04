@@ -15,15 +15,13 @@ import { IconAlert } from "../ui/Icons";
 import SectionHeader from "../ui/SectionHeader";
 import Ticket from "./Ticket";
 
-type Errors = Partial<Record<"name" | "attendance" | "phone" | "form", string>>;
+type Errors = Partial<Record<"name" | "attendance" | "form", string>>;
 
 const OPTIONS: { value: Attendance; label: string }[] = [
   { value: "Yes", label: "Yes, I will be there" },
   { value: "No", label: "Sadly, I can’t come" },
-  { value: "Later", label: "I’ll reply a bit later" },
 ];
 
-const PHONE_RE = /^[0-9+()\-\s]{6,20}$/;
 const WISH_MAX = 500;
 
 const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? "";
@@ -35,14 +33,9 @@ function doneCopy(reply: StoredReply) {
       title: `Thank you, ${first}!`,
       body: "Thank you for being a part of our happiness. We can’t wait to celebrate with you!",
     };
-  if (reply.attendance === "No")
-    return {
-      title: `We’ll miss you, ${first}`,
-      body: "Thank you for letting us know. Your duas and good wishes mean the world to us.",
-    };
   return {
-    title: `Thank you, ${first}`,
-    body: "No rush. Come back to this page whenever you know, and tap “Change my reply”.",
+    title: `We’ll miss you, ${first}`,
+    body: "Thank you for letting us know. Your duas and good wishes mean the world to us.",
   };
 }
 
@@ -51,7 +44,6 @@ export default function RSVP() {
   const [editing, setEditing] = useState(() => !loadReply());
   const [name, setName] = useState(() => reply?.name ?? "");
   const [attendance, setAttendance] = useState<Attendance | "">(() => reply?.attendance ?? "");
-  const [phone, setPhone] = useState(() => reply?.phone ?? "");
   const [wish, setWish] = useState(() => reply?.wish ?? "");
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
@@ -59,7 +51,6 @@ export default function RSVP() {
   const uid = useId();
   const nameRef = useRef<HTMLInputElement>(null);
   const firstRadio = useRef<HTMLInputElement>(null);
-  const phoneRef = useRef<HTMLInputElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -69,7 +60,6 @@ export default function RSVP() {
     if (!n) next.name = "Please write your name so we know who replied";
     else if (n.length > 100) next.name = "Please keep your name under 100 characters";
     if (!attendance) next.attendance = "Please choose one option";
-    if (phone.trim() && !PHONE_RE.test(phone.trim())) next.phone = "Please check the number: digits, spaces, + and brackets only";
     return next;
   };
 
@@ -80,13 +70,11 @@ export default function RSVP() {
     setErrors(found);
     if (found.name) return nameRef.current?.focus();
     if (found.attendance) return firstRadio.current?.focus();
-    if (found.phone) return phoneRef.current?.focus();
 
     setSending(true);
     const payload = {
       name: name.trim(),
       attendance: attendance as Attendance,
-      phone: phone.trim(),
       wish: wish.trim().slice(0, WISH_MAX),
     };
     try {
@@ -139,7 +127,7 @@ export default function RSVP() {
   const copy = reply ? doneCopy(reply) : null;
 
   return (
-    <section className="sec s-cream rsvp-sec" id="rsvp" aria-labelledby="rsvp-title">
+    <section className="sec s-wine rsvp-sec" id="rsvp" aria-labelledby="rsvp-title">
       <div className="sec__in">
         <SectionHeader
           title="Will you join us?"
@@ -151,9 +139,6 @@ export default function RSVP() {
           <div className="rsvp-done" ref={doneRef} tabIndex={-1} aria-live="polite">
             <p className="rsvp-done__title">{copy.title}</p>
             <p className="rsvp-done__body">{copy.body}</p>
-            {reply.attendance === "Yes" && reply.phone && (
-              <p className="rsvp-done__note">We’ll send you a reminder a week before.</p>
-            )}
 
             {reply.attendance === "Yes" && (
               <>
@@ -221,28 +206,6 @@ export default function RSVP() {
               </div>
               {err("attendance")}
             </fieldset>
-
-            <div className="field">
-              <label htmlFor={`${uid}-phone`}>Phone or WhatsApp for reminders</label>
-              <input
-                ref={phoneRef}
-                id={`${uid}-phone`}
-                name="phone"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                maxLength={20}
-                placeholder="+91"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                aria-invalid={!!errors.phone}
-                aria-describedby={`${uid}-phone-help${errors.phone ? ` ${uid}-phone-err` : ""}`}
-              />
-              <p className="field__help" id={`${uid}-phone-help`}>
-                Optional. Only for a reminder a week before and to share photos after.
-              </p>
-              {err("phone")}
-            </div>
 
             <div className="field">
               <label htmlFor={`${uid}-wish`}>A wish for the couple</label>

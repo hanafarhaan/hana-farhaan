@@ -6,11 +6,10 @@
 
 export const TBC = "[TBC]";
 
-export type ScheduleIcon = "coupe" | "rings" | "camera" | "dinner" | "moon";
+export type ScheduleIcon = "coupe" | "palms" | "rings" | "camera" | "dinner" | "moon";
 
 export type ArtworkSlot =
   | "envelopeFlower"
-  | "closingFlower"
   | "sealGold"
   | "sealIvory"
   | "velvetTexture"
@@ -19,8 +18,6 @@ export type ArtworkSlot =
   | "goldFoil"
   | "venuePhoto"
   | "couplePhoto"
-  | "dressHer"
-  | "dressHim"
   | "shareImage";
 
 export interface EventConfig {
@@ -35,6 +32,8 @@ export interface EventConfig {
   endTime: string; // HH:mm
   timezone: string;
   utcOffset: string; // e.g. +05:30
+  /** Line under the date on the scratch card; empty = "at <start time in words>". */
+  saveTheDateNote: string;
 
   stage: {
     arabic: string;
@@ -51,16 +50,8 @@ export interface EventConfig {
     mapsEmbedUrl: string; // Google Maps embed src
   };
 
-  schedule: { time: string; title: string; subtitle: string; icon: ScheduleIcon }[];
+  schedule: { time: string; title: string; subtitle?: string; icon: ScheduleIcon }[];
 
-  dressCode: {
-    headline: string;
-    swatches: { name: string; hex: string }[];
-    her: string;
-    him: string;
-    avoid: string; // empty = hidden
-    ticketLabel: string;
-  };
 
   letter: { greeting: string; body: string; signOff: string };
 
@@ -69,7 +60,7 @@ export interface EventConfig {
     replyBy: string; // empty = "at your earliest convenience"
   };
 
-  closing: { thanks: string; signOff: string; dua: string };
+  closing: { thanks: string; dua: string };
 
   media: {
     openingVideo: string;
@@ -92,19 +83,20 @@ export const eventConfig: EventConfig = {
   families: { bride: TBC, groom: TBC },
 
   date: "2027-01-17",
-  startTime: "19:00",
+  startTime: "18:30",
   endTime: "23:00", // TBC: confirm the end time
   timezone: "Asia/Kolkata",
   utcOffset: "+05:30",
+  saveTheDateNote: "6:30 PM onwards",
 
   stage: {
     arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
     transliteration: "Bismillah ir-Rahman ir-Rahim",
     meaning: "In the name of Allah, the Most Gracious, the Most Merciful",
     invitation: [
-      "together with their families,",
-      "request the pleasure of your presence",
-      "at their engagement",
+      "together with our families,",
+      "request your presence",
+      "at our engagement",
     ],
   },
 
@@ -119,27 +111,13 @@ export const eventConfig: EventConfig = {
   },
 
   schedule: [
-    { time: "19:00", title: "Guests arrive", subtitle: "Welcome mocktails", icon: "coupe" },
-    { time: "19:45", title: "Ring ceremony", subtitle: "The moment we’ve waited for", icon: "rings" },
-    { time: "20:30", title: "Family photographs", subtitle: "Smile, it’s a celebration", icon: "camera" },
-    { time: "21:00", title: "Dinner", subtitle: "Dinner is served", icon: "dinner" },
-    { time: "22:30", title: "Celebrations continue", subtitle: "Late into the night", icon: "moon" },
+    { time: "18:30", title: "Guests arrive", icon: "coupe" },
+    { time: "19:00", title: "Dua", icon: "palms" },
+    { time: "19:30", title: "Ring ceremony", icon: "rings" },
+    { time: "20:00", title: "Family photographs", icon: "camera" },
+    { time: "20:30", title: "Dinner", icon: "dinner" },
   ],
 
-  dressCode: {
-    headline: "Cocktail elegance in jewel tones",
-    swatches: [
-      { name: "Wine", hex: "#4a0d1b" },
-      { name: "Ruby", hex: "#9b1428" },
-      { name: "Emerald", hex: "#0f5a46" },
-      { name: "Champagne", hex: "#d9bf8a" },
-      { name: "Onyx", hex: "#120407" },
-    ],
-    her: "Cocktail dresses, sarees or shararas in rich jewel tones.",
-    him: "A sharp suit, bandhgala or sherwani; dark tones welcome.",
-    avoid: "", // e.g. "All-white outfits." Leave empty to hide.
-    ticketLabel: "Cocktail, jewel tones",
-  },
 
   letter: {
     greeting: "Dear family & friends,",
@@ -157,7 +135,6 @@ export const eventConfig: EventConfig = {
 
   closing: {
     thanks: "Thank you for being part of our story",
-    signOff: "With love,",
     dua: "الْحَمْدُ لِلَّهِ",
   },
 
@@ -169,7 +146,6 @@ export const eventConfig: EventConfig = {
 
   artwork: {
     envelopeFlower: "images/envelope-flower.webp",
-    closingFlower: "", // images/closing-flower.webp
     sealGold: "images/seal-ivory.webp", // the ivory seal is used everywhere a seal appears
     sealIvory: "images/seal-ivory.webp",
     velvetTexture: "images/velvet-wine.webp",
@@ -177,9 +153,7 @@ export const eventConfig: EventConfig = {
     letterPaper: "", // images/letter-paper.webp
     goldFoil: "", // images/gold-foil.webp
     venuePhoto: "images/venue.webp",
-    couplePhoto: "", // images/couple.webp
-    dressHer: "", // images/dress-her.webp
-    dressHim: "", // images/dress-him.webp
+    couplePhoto: "images/couple.webp",
     shareImage: "og-image.jpg",
   },
 

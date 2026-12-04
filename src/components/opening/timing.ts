@@ -9,8 +9,8 @@ export const STAGE_LINE_MS = 1100;
 export const STAGE_FAST_STAGGER_MS = 70;
 export const STAGE_FAST_LINE_MS = 550;
 
-/** Arabic, transliteration, meaning, ornament, names, invitation lines…, date, city. */
-export const STAGE_LINE_COUNT = 7 + eventConfig.stage.invitation.length;
+/** Arabic, transliteration, meaning, ornament, names, then the invitation lines. */
+export const STAGE_LINE_COUNT = 5 + eventConfig.stage.invitation.length;
 
 export const stageDuration = (fast: boolean) =>
   fast

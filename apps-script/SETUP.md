@@ -8,10 +8,10 @@ Guests' replies go from the website to a Google Apps Script "Web app", which wri
 2. Name it something like **Hana & Farhaan · RSVPs**.
 3. You don't need to add columns. The script creates an **RSVP** tab with these headers on the first reply:
 
-   | Timestamp | Guest name | Attendance | Phone | Wish | Type |
-   |---|---|---|---|---|---|
+   | Timestamp | Guest name | Attendance | Wish | Type |
+   |---|---|---|---|---|
 
-   *Attendance* is `Yes`, `No` or `Later`. *Type* is `new`, or `update` when a guest changes their reply (look for the latest row per name).
+   *Attendance* is `Yes` or `No`. *Type* is `new`, or `update` when a guest changes their reply (look for the latest row per name).
 
 ## 2. Add the script
 
@@ -56,6 +56,6 @@ If you edit `Code.gs`, use **Deploy → Manage deployments → ✏️ Edit → V
 
 ## Privacy
 
-- Only the fields on the form are collected: name, attendance, optional phone and optional wish.
+- Only the fields on the form are collected: name, attendance and an optional wish.
 - The sheet is private to your Google account unless you share it.
 - To stop accepting replies, use **Deploy → Manage deployments → Archive**.

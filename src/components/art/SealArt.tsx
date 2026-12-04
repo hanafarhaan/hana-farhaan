@@ -38,11 +38,11 @@ const SEAL_PATH = (() => {
   return `M${points.join("L")}Z`;
 })();
 
-function Monogram({ palette, size = 33 }: { palette: SealPalette; size?: number }) {
+function Monogram({ palette, size = 24 }: { palette: SealPalette; size?: number }) {
   const t = PALETTES[palette].text;
   const text = eventConfig.monogram;
   return (
-    <g fontFamily="'Pinyon Script', 'Snell Roundhand', cursive" fontSize={size} textAnchor="middle">
+    <g fontFamily="'Playfair Display', Georgia, serif" fontSize={size} textAnchor="middle" letterSpacing="1">
       <text x="69.3" y="80.6" fill={t.hi} fillOpacity="0.8">{text}</text>
       <text x="70.9" y="82.2" fill={t.lo} fillOpacity="0.7">{text}</text>
       <text x="70" y="81.4" fill={t.face}>{text}</text>

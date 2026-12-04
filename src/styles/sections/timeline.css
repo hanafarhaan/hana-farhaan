@@ -66,7 +66,7 @@
 }
 
 .tl__time {
-  font: 400 31px/1.05 var(--script);
+  font: 400 23px/1.15 var(--serif);
   color: var(--gold-light);
 }
 
@@ -80,7 +80,7 @@
 }
 
 .tl__sub {
-  font: italic 400 16px/1.45 var(--serif);
+  font: 400 16px/1.45 var(--serif);
   color: var(--on-wine-soft);
   text-wrap: balance;
 }

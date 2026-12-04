@@ -14,9 +14,33 @@ export function ticketSerial(name: string) {
 const W = 1080;
 const H = 1620;
 
-const SERIF = '"Bodoni Moda", Didot, Georgia, serif';
-const SANS = '"Jost", system-ui, sans-serif';
-const SCRIPT = '"Pinyon Script", "Snell Roundhand", cursive';
+const FAMILY = "Playfair Display";
+/** Canvas text can't switch on OpenType features, so the ticket image draws with a copy of the page's
+ *  Playfair Display (latin) registered with lining figures, matching the numbers on the page.
+ *  If that copy can't be made, the canvas falls back to the regular face (old-style figures). */
+const LINING = `${FAMILY} Lining`;
+const SERIF = `"${LINING}", "${FAMILY}", Georgia, serif`;
+
+let liningFaces: Promise<void> | undefined;
+
+function loadLiningFaces() {
+  liningFaces ??= (async () => {
+    const link = document.querySelector<HTMLLinkElement>('link[href*="fonts.googleapis.com/css2"]');
+    if (!link || typeof FontFace === "undefined") return;
+    const css = await (await fetch(link.href)).text();
+    const weights = new Set<string>();
+    for (const block of css.split("@font-face")) {
+      if (!block.includes(FAMILY) || !/font-style:\s*normal/.test(block) || !block.includes("U+0000-00FF")) continue;
+      const url = block.match(/url\(([^)]+)\)/)?.[1];
+      const weight = block.match(/font-weight:\s*(\d+)/)?.[1];
+      if (!url || !weight || weights.has(weight)) continue;
+      weights.add(weight);
+      const face = new FontFace(LINING, `url(${url})`, { weight, featureSettings: '"lnum" 1' });
+      document.fonts.add(await face.load());
+    }
+  })().catch(() => undefined);
+  return liningFaces;
+}
 
 function spaced(ctx: CanvasRenderingContext2D, px: number) {
   if ("letterSpacing" in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${px}px`;
@@ -93,7 +117,7 @@ function drawSeal(ctx: CanvasRenderingContext2D, x: number, y: number, r: number
   ctx.stroke();
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `${Math.round(r * 0.56)}px ${SCRIPT}`;
+  ctx.font = `${Math.round(r * 0.42)}px ${SERIF}`;
   ctx.fillStyle = "rgba(255,243,207,0.8)";
   ctx.fillText(c.monogram, -1, r * 0.06 - 1);
   ctx.fillStyle = "#a6742a";
@@ -102,8 +126,10 @@ function drawSeal(ctx: CanvasRenderingContext2D, x: number, y: number, r: number
 }
 
 export async function renderTicket(name: string): Promise<Blob> {
+  // Wait at most a few seconds for the lining copy, so a slow connection never blocks saving.
+  await Promise.race([loadLiningFaces(), new Promise((r) => window.setTimeout(r, 3000))]);
   await Promise.all(
-    [`italic 400 40px ${SERIF}`, `400 40px ${SERIF}`, `500 20px ${SANS}`, `400 80px ${SCRIPT}`].map((f) =>
+    [`400 40px ${SERIF}`, `500 22px ${SERIF}`].map((f) =>
       document.fonts.load(f).catch(() => undefined),
     ),
   );
@@ -168,17 +194,17 @@ export async function renderTicket(name: string): Promise<Blob> {
   ctx.textBaseline = "alphabetic";
 
   ctx.fillStyle = "#9c7a40";
-  ctx.font = `500 26px ${SANS}`;
+  ctx.font = `500 26px ${SERIF}`;
   spaced(ctx, 12);
   ctx.fillText("ADMIT ONE", cx + 6, ty + 130);
   spaced(ctx, 0);
 
   ctx.fillStyle = "#6d1023";
-  fitFont(ctx, name, (s) => `400 ${s}px ${SCRIPT}`, 104, tw - 160);
+  fitFont(ctx, name, (s) => `400 ${s}px ${SERIF}`, 62, tw - 160);
   ctx.fillText(name, cx, ty + 270);
 
   ctx.fillStyle = "rgba(58,10,20,0.72)";
-  ctx.font = `italic 400 38px ${SERIF}`;
+  ctx.font = `400 38px ${SERIF}`;
   ctx.fillText(`${c.bride} & ${c.groom}’s Engagement`, cx, ty + 345);
 
   // Divider with diamond.
@@ -200,7 +226,7 @@ export async function renderTicket(name: string): Promise<Blob> {
 
   const label = (text: string, x: number, y: number) => {
     ctx.fillStyle = "#9c7a40";
-    ctx.font = `500 22px ${SANS}`;
+    ctx.font = `500 22px ${SERIF}`;
     spaced(ctx, 7);
     ctx.fillText(text.toUpperCase(), x + 3.5, y);
     spaced(ctx, 0);
@@ -211,22 +237,20 @@ export async function renderTicket(name: string): Promise<Blob> {
     ctx.fillText(text, x, y);
   };
 
-  label("Date", cx - 180, ty + 500);
-  value(dateDots, cx - 180, ty + 556);
-  label("Time", cx + 180, ty + 500);
-  value(time12(c.startTime, { compact: true }), cx + 180, ty + 556);
-  label("Place", cx, ty + 650);
-  value(c.venue.name, cx, ty + 706, 42);
-  label("Dress code", cx, ty + 800);
-  value(c.dressCode.ticketLabel, cx, ty + 856, 40);
+  label("Date", cx - 180, ty + 540);
+  value(dateDots, cx - 180, ty + 596);
+  label("Time", cx + 180, ty + 540);
+  value(time12(c.startTime, { compact: true }), cx + 180, ty + 596);
+  label("Place", cx, ty + 720);
+  value(c.venue.name, cx, ty + 776, 42);
 
   // Stub.
   await drawSealArt(ctx, cx, perfY + 130, 78);
   ctx.fillStyle = "#6d1023";
-  ctx.font = `400 64px ${SCRIPT}`;
+  ctx.font = `400 44px ${SERIF}`;
   ctx.fillText(`${c.bride} & ${c.groom}`, cx, perfY + 290);
   ctx.fillStyle = "#9c7a40";
-  ctx.font = `500 22px ${SANS}`;
+  ctx.font = `500 22px ${SERIF}`;
   spaced(ctx, 6);
   ctx.fillText(`NO. ${ticketSerial(name)}`, cx + 3, perfY + 340);
   spaced(ctx, 0);

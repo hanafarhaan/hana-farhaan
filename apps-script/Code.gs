@@ -4,14 +4,13 @@
  * Paste this into Extensions → Apps Script of the RSVP Google Sheet, then deploy as a Web app
  * (Execute as: Me · Who has access: Anyone). See apps-script/SETUP.md for the full walkthrough.
  *
- * The website POSTs JSON as text/plain: { name, attendance, phone, wish, type, userAgent }.
+ * The website POSTs JSON as text/plain: { name, attendance, wish, type, userAgent }.
  * Each valid reply is appended as one row on the "RSVP" tab.
  */
 
 var SHEET_NAME = 'RSVP';
-var HEADERS = ['Timestamp', 'Guest name', 'Attendance', 'Phone', 'Wish', 'Type'];
-var ATTENDANCE = ['Yes', 'No', 'Later'];
-var PHONE_RE = /^[0-9+()\-\s]{6,20}$/;
+var HEADERS = ['Timestamp', 'Guest name', 'Attendance', 'Wish', 'Type'];
+var ATTENDANCE = ['Yes', 'No'];
 
 function doPost(e) {
   try {
@@ -33,17 +32,13 @@ function doPost(e) {
       return json_({ ok: false, error: 'Please choose whether you can come.' });
     }
 
-    var phone = String(data.phone || '').trim();
-    if (phone && !PHONE_RE.test(phone)) return json_({ ok: false, error: 'Please check the phone number.' });
-
     var wish = clean_(data.wish, 500);
     var type = data.type === 'update' ? 'update' : 'new';
 
     var lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      // A leading apostrophe keeps "+91…" as text instead of a formula or number.
-      sheet_().appendRow([new Date(), name, attendance, phone ? "'" + phone : '', wish, type]);
+      sheet_().appendRow([new Date(), name, attendance, wish, type]);
     } finally {
       lock.releaseLock();
     }

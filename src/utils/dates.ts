@@ -27,6 +27,11 @@ export const dateDots = `${pad2(D)}.${pad2(M)}.${Y}`;
 export const dateSpaced = `${pad2(D)} · ${pad2(M)} · ${Y}`;
 /** 17 January 2027 */
 export const dateLong = `${D} ${monthName} ${Y}`;
+/** 17th January 2027, Sunday */
+export const dateOrdinalWeekday = (() => {
+  const suffix = D % 10 === 1 && D !== 11 ? "st" : D % 10 === 2 && D !== 12 ? "nd" : D % 10 === 3 && D !== 13 ? "rd" : "th";
+  return `${D}${suffix} ${monthName} ${Y}, ${weekday}`;
+})();
 /** Sunday, the seventeenth of January */
 export const dateWords = `${weekday}, the ${ORDINALS[D]} of ${monthName}`;
 
@@ -50,16 +55,26 @@ export function time12(hhmm: string, opts: { compact?: boolean; upper?: boolean 
   return opts.upper ? text.toUpperCase() : text;
 }
 
-/** "seven in the evening" */
-export function timeWords(hhmm: string) {
-  const { h, m } = parts(hhmm);
-  return m === 0 ? `${HOURS[h % 12]} ${partOfDay(h)}` : `${time12(hhmm)} ${partOfDay(h)}`;
+/** "seven", "half past six", "quarter past six", "quarter to seven", or "6:20". */
+function spokenTime(h: number, m: number) {
+  const hour = (n: number) => HOURS[n % 12];
+  if (m === 0) return hour(h);
+  if (m === 15) return `quarter past ${hour(h)}`;
+  if (m === 30) return `half past ${hour(h)}`;
+  if (m === 45) return `quarter to ${hour(h + 1)}`;
+  return `${h % 12 || 12}:${pad2(m)}`;
 }
 
-/** "from seven o’clock" */
+/** "half past six in the evening" */
+export function timeWords(hhmm: string) {
+  const { h, m } = parts(hhmm);
+  return `${spokenTime(h, m)} ${partOfDay(h)}`;
+}
+
+/** "from half past six" · "from seven o’clock" */
 export function fromTime(hhmm: string) {
   const { h, m } = parts(hhmm);
-  return m === 0 ? `from ${HOURS[h % 12]} o’clock` : `from ${time12(hhmm)}`;
+  return m === 0 ? `from ${spokenTime(h, m)} o’clock` : `from ${spokenTime(h, m)}`;
 }
 
 /** A Date for a time on the event day, in the event's UTC offset. */

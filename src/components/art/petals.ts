@@ -26,11 +26,6 @@ export function cuppedCrease(h: number, bend: number) {
   return `M0 ${f(hh * 0.8)} Q${f(bend)} ${f(hh * 0.1)} ${f(bend * 0.4)} ${f(-hh * 0.45)}`;
 }
 
-/** The fold of a radial (rosette) petal, from its base toward the tip. */
-export function radialCrease(len: number, bend: number) {
-  return `M0 ${f(-len * 0.08)} Q${f(bend)} ${f(-len * 0.5)} ${f(bend * 0.3)} ${f(-len * 0.86)}`;
-}
-
 /** Small deterministic PRNG so the artwork looks hand-made but identical on every load. */
 export function mulberry32(seed: number) {
   let a = seed;
@@ -44,11 +39,6 @@ export function mulberry32(seed: number) {
 }
 
 const f = (n: number) => n.toFixed(1);
-
-/** A petal growing from (0,0) up to (0,-len), with a rounded tip. */
-export function radialPetal(w: number, len: number) {
-  return `M0 0 C${f(-w * 0.55)} ${f(-len * 0.08)} ${f(-w * 0.64)} ${f(-len * 0.96)} 0 ${f(-len)} C${f(w * 0.64)} ${f(-len * 0.96)} ${f(w * 0.55)} ${f(-len * 0.08)} 0 0Z`;
-}
 
 /** Deckled (torn-paper) edge as a CSS clip-path polygon. */
 export function deckledClipPath(seed = 42, steps = 28, amp = 2.6) {

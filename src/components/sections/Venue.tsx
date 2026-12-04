@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { eventConfig as c, isTbc } from "../../config/eventConfig";
 import { directionsUrl } from "../../utils/calendar";
-import { fromTime, dateWords } from "../../utils/dates";
 import { reveal } from "../../utils/reveal";
 import Artwork from "../art/Artwork";
 import PhotoPlaceholder from "../art/PhotoPlaceholder";
-import AddToCalendar from "../ui/AddToCalendar";
 import ArchFrame from "../ui/ArchFrame";
 import { IconPin } from "../ui/Icons";
 import SectionHeader from "../ui/SectionHeader";
@@ -33,16 +31,12 @@ export default function Venue() {
         <div className="venue__info rv" ref={reveal}>
           <p className="venue__name">{venue.name}</p>
           <p className="venue__addr">{address}</p>
-          <p className="venue__when">
-            {dateWords}, {fromTime(c.startTime)}
-          </p>
         </div>
 
         <div className="venue__btns rv" ref={reveal}>
           <a className="btn btn--fill" href={directionsUrl()} target="_blank" rel="noopener noreferrer">
             Get directions
           </a>
-          <AddToCalendar />
         </div>
 
         <div className="venue__map rv" ref={reveal}>

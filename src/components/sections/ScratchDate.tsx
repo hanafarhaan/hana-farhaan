@@ -3,9 +3,8 @@ import { eventConfig as c } from "../../config/eventConfig";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { asset } from "../../utils/asset";
 import { burst, flakes, GOLDS } from "../../utils/confetti";
-import { dateSpaced, dateWords, time12, timeWords, year } from "../../utils/dates";
+import { dateSpaced, dateWords, timeWords, year } from "../../utils/dates";
 import { reveal } from "../../utils/reveal";
-import SectionHeader from "../ui/SectionHeader";
 
 const BRUSH = 22;
 const REVEAL_AT = 0.55;
@@ -75,18 +74,18 @@ async function paintFoil(canvas: HTMLCanvasElement) {
   // Prompt text, letterpressed into the foil.
   try {
     await Promise.all([
-      document.fonts.load('italic 400 26px "Bodoni Moda"'),
-      document.fonts.load('500 10px "Jost"'),
+      document.fonts.load('400 22px "Playfair Display"'),
+      document.fonts.load('500 11px "Playfair Display"'),
     ]);
   } catch {
     /* fall back to system fonts */
   }
   const cx = w / 2;
   const cy = h / 2;
-  const size = Math.min(27, w / 12);
+  const size = Math.min(23, w / 14.5);
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `italic 400 ${size}px "Bodoni Moda", Georgia, serif`;
+  ctx.font = `400 ${size}px "Playfair Display", Georgia, serif`;
   ctx.fillStyle = "rgba(255,246,220,0.55)";
   ctx.fillText("Brush to reveal the date", cx + 0.8, cy - 12 + 0.8);
   ctx.fillStyle = "#4a0d1b";
@@ -108,11 +107,13 @@ async function paintFoil(canvas: HTMLCanvasElement) {
   ctx.closePath();
   ctx.stroke();
 
-  ctx.font = `500 10px "Jost", system-ui, sans-serif`;
+  ctx.font = `500 11px "Playfair Display", Georgia, serif`;
   if ("letterSpacing" in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = "3px";
   ctx.fillStyle = "#4a0d1b";
   ctx.fillText("WITH YOUR FINGER", cx + 1.5, cy + 36);
 }
+
+const TIME_LINE = c.saveTheDateNote.trim() || `at ${timeWords(c.startTime)}`;
 
 export default function ScratchDate() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -226,20 +227,19 @@ export default function ScratchDate() {
   }, [doReveal]);
 
   return (
-    <section className="sec s-wine scratch-sec" aria-labelledby="save-date-title">
+    <section className="sec s-wine scratch-sec" aria-label="Save the date">
       <div className="sec__in">
-        <SectionHeader title="Save the date" id="save-date-title" />
         <div className={`scratch rv ${ready ? "is-ready" : ""} ${revealed ? "is-revealed" : ""}`} ref={reveal}>
           <div className="scratch__panel">
             <div className="scratch__date" aria-hidden={!revealed}>
               <span className="scratch__num">{dateSpaced}</span>
-              <span className="scratch__time">at {timeWords(c.startTime)}</span>
+              <span className="scratch__time">{TIME_LINE}</span>
             </div>
             <canvas ref={canvasRef} className="scratch__foil" aria-hidden="true" />
           </div>
         </div>
         <p className="sr-only">
-          Save the date: {dateWords} {year}, at {time12(c.startTime)}.
+          Save the date: {dateWords} {year}, {TIME_LINE}.
         </p>
         <button
           type="button"

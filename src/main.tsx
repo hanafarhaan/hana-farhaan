@@ -12,7 +12,6 @@ import "./styles/sections/scratch.css";
 import "./styles/sections/calendar.css";
 import "./styles/sections/timeline.css";
 import "./styles/sections/venue.css";
-import "./styles/sections/dress.css";
 import "./styles/sections/rsvp.css";
 import "./styles/sections/ending.css";
 

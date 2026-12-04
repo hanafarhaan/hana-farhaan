@@ -166,7 +166,7 @@ const OpeningFilm = forwardRef<OpeningHandle, Props>(function OpeningFilm({ onSt
           <StageText visible={textOn} fast={fast} />
           <a className={`film__cue ${phase === "done" ? "is-on" : ""}`} href="#after-top" tabIndex={phase === "done" ? 0 : -1}>
             <span>Scroll</span>
-            <IconChevronDown size={18} />
+            <IconChevronDown size={22} strokeWidth={2} />
           </a>
         </div>
       </section>

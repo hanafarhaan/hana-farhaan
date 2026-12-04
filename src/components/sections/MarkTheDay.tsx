@@ -88,10 +88,9 @@ export default function MarkTheDay() {
             ))}
           </div>
 
-          <p className="cal__note">
-            {dateWords}
-            <br />
-            at {timeWords(c.startTime)}
+          {/* The grid is hidden from screen readers, so the date and time are still read out here. */}
+          <p className="sr-only">
+            {dateWords} at {timeWords(c.startTime)}
           </p>
 
           <div className="cal__rule" aria-hidden="true" />

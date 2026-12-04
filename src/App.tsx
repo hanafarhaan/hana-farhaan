@@ -1,7 +1,5 @@
 import { useCallback, useRef, useState } from "react";
 import OpeningFilm, { type OpeningHandle } from "./components/opening/OpeningFilm";
-import Closing from "./components/sections/Closing";
-import DressCode from "./components/sections/DressCode";
 import Letter from "./components/sections/Letter";
 import MarkTheDay from "./components/sections/MarkTheDay";
 import RSVP from "./components/sections/RSVP";
@@ -37,10 +35,8 @@ export default function App() {
         <MarkTheDay />
         <Timeline />
         <Venue />
-        <DressCode />
         <RSVP />
-        <SeeYouThere />
-        <Closing onReplay={replay} />
+        <SeeYouThere onReplay={replay} />
       </main>
 
       <MusicToggle visible={started} />

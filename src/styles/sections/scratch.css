@@ -34,7 +34,7 @@
 }
 
 .scratch__num {
-  font: italic 400 clamp(30px, 9.4vw, 40px)/1 var(--serif);
+  font: 400 clamp(30px, 9.4vw, 40px)/1 var(--serif);
   color: var(--leather);
   white-space: nowrap;
 }
@@ -70,7 +70,7 @@
   margin-top: 24px;
   min-height: 44px;
   padding: 0 12px;
-  font: 400 15px/1.4 var(--sans);
+  font: 400 16px/1.4 var(--serif);
   color: var(--on-wine-soft);
   text-decoration: underline;
   text-decoration-color: rgba(217, 191, 138, 0.6);

@@ -17,9 +17,8 @@
   --ink-soft: rgba(58, 10, 20, 0.7);
   --error: #8e1026;
 
-  --serif: "Bodoni Moda", "Bodoni 72", Didot, "Didot LT STD", Georgia, serif;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --script: "Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
-  --sans: "Jost", "Avenir Next", system-ui, -apple-system, "Segoe UI", sans-serif;
   --arabic: "Amiri", "Geeza Pro", "Noto Naskh Arabic", serif;
 
   --col: 25.5rem;

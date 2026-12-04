@@ -17,7 +17,6 @@ const APPLY = process.argv.includes("--apply");
  *  `aliases` are other file names accepted for the same slot. */
 const SPECS = [
   { name: "envelope-flower", aliases: ["rose artwork"], slot: "envelopeFlower", out: "images/envelope-flower.webp", width: 1000, maxKB: 120 },
-  { name: "closing-flower", slot: "closingFlower", out: "images/closing-flower.webp", width: 900, maxKB: 200 },
   { name: "seal-gold", slot: "sealGold", out: "images/seal-gold.webp", width: 520, maxKB: 120 },
   { name: "seal-ivory", aliases: ["elegant ivory wax seal monogram"], slot: "sealIvory", out: "images/seal-ivory.webp", width: 520, maxKB: 100 },
   // Section backgrounds are shown with background-size: cover, so they keep their full resolution (fine grain).
@@ -26,9 +25,7 @@ const SPECS = [
   { name: "letter-paper", slot: "letterPaper", out: "images/letter-paper.webp", width: 900, maxKB: 200 },
   { name: "gold-foil", slot: "goldFoil", out: "images/gold-foil.webp", width: 1000, maxKB: 150 },
   { name: "venue", aliases: ["mukta_edited", "mukta"], slot: "venuePhoto", out: "images/venue.webp", width: 900, photo: true, maxKB: 260 },
-  { name: "couple", slot: "couplePhoto", out: "images/couple.webp", width: 900, photo: true, maxKB: 180 },
-  { name: "dress-her", slot: "dressHer", out: "images/dress-her.webp", width: 700, photo: true, maxKB: 140 },
-  { name: "dress-him", slot: "dressHim", out: "images/dress-him.webp", width: 700, photo: true, maxKB: 140 },
+  { name: "couple", aliases: ["couple_edited"], slot: "couplePhoto", out: "images/couple.webp", width: 900, photo: true, maxKB: 230 },
   {
     name: "share-bg",
     out: "images/share-bg.jpg",

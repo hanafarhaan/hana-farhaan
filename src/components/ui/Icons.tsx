@@ -34,6 +34,21 @@ export const IconCoupe = (p: IconProps) => (
   </Svg>
 );
 
+/** Dua: the 🤲 shape (two open palms joined at the centre, thumbs out), in the same thin gold line style. */
+const PALM =
+  "M11.95 19.4C9.8 20.4 6.2 20.2 5.1 17.3C4.8 16.4 4.7 15.6 4.6 14.8C3.8 13.8 2.9 12.4 2.6 11.2C2.4 10.3 3.3 9.8 3.9 10.5C4.4 11.1 4.8 11.9 5 12.5L5.1 7C5.1 4.4 7 4.4 7 6C7 3.3 9 3.3 9 5.4C9 3.9 10.7 3.9 10.7 5.8C10.7 5 11.95 5.2 11.95 6.8Z";
+const PALM_FINGERS = "M7 6V10.8M9 5.4V10.6M10.7 5.8V10.6";
+export const IconPalms = (p: IconProps) => (
+  <Svg {...p}>
+    <path d={PALM} />
+    <path d={PALM_FINGERS} opacity=".8" />
+    <g transform="translate(24 0) scale(-1 1)">
+      <path d={PALM} />
+      <path d={PALM_FINGERS} opacity=".8" />
+    </g>
+  </Svg>
+);
+
 export const IconRings = (p: IconProps) => (
   <Svg {...p}>
     <circle cx="9.3" cy="14.4" r="5" />
@@ -125,6 +140,7 @@ export const IconAlert = (p: IconProps) => (
 
 const SCHEDULE_ICONS: Record<ScheduleIcon, (p: IconProps) => ReactNode> = {
   coupe: IconCoupe,
+  palms: IconPalms,
   rings: IconRings,
   camera: IconCamera,
   dinner: IconDinner,

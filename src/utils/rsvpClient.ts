@@ -1,12 +1,11 @@
 // Sends an RSVP to the Google Apps Script Web App (which appends a row to the Google Sheet).
 import { eventConfig } from "../config/eventConfig";
 
-export type Attendance = "Yes" | "No" | "Later";
+export type Attendance = "Yes" | "No";
 
 export type RsvpPayload = {
   name: string;
   attendance: Attendance;
-  phone: string;
   wish: string;
   type: "new" | "update";
 };
@@ -46,7 +45,8 @@ export function loadReply(): StoredReply | null {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as StoredReply;
-    return parsed && typeof parsed.name === "string" ? parsed : null;
+    const valid = parsed && typeof parsed.name === "string" && (parsed.attendance === "Yes" || parsed.attendance === "No");
+    return valid ? { name: parsed.name, attendance: parsed.attendance, wish: parsed.wish ?? "", at: parsed.at } : null;
   } catch {
     return null;
   }

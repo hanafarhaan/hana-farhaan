@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import { eventConfig as c, isTbc } from "../../config/eventConfig";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { useScrollProgress } from "../../hooks/useScrollProgress";
-import { dateSpaced } from "../../utils/dates";
 import Artwork from "../art/Artwork";
 import EnvelopeFlower from "../art/EnvelopeFlower";
 import LetterCard from "../art/LetterCard";
@@ -60,7 +59,6 @@ export default function Letter() {
                   <p className="lt__names">
                     {c.bride} <span>&amp;</span> {c.groom}
                   </p>
-                  <p className="lt__date">{dateSpaced}</p>
                 </LetterCard>
               </div>
             </div>

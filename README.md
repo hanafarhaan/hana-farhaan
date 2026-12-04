@@ -1,6 +1,6 @@
 # Hana & Farhaan · Engagement Invitation
 
-A cinematic, mobile-first digital invitation. An ivory wax seal on draped oxblood satin opens onto a velvet curtain film, Bismillah appears in the spotlight, and the guest scrolls through the letter, the date, the evening, the venue, the dress code and the RSVP.
+A cinematic, mobile-first digital invitation. An ivory wax seal on draped oxblood satin opens onto a velvet curtain film, Bismillah appears in the spotlight, and the guest scrolls through the letter, the date, the evening, the venue and the RSVP.
 
 **Live:** https://hanafarhaan.github.io/hana-farhaan/ (published from the `main` branch)
 **Build spec:** [README_web.md](README_web.md) · **Artwork brief:** https://claude.ai/artifact/VVEaiFzgP6npYvGZFYY2y1
@@ -30,7 +30,6 @@ Everything lives in **[`src/config/eventConfig.ts`](src/config/eventConfig.ts)**
 | Bismillah + invitation lines on the stage | `stage` |
 | Venue name, address, Google Maps link and map embed | `venue` |
 | The evening's schedule (time, title, line, icon) | `schedule` |
-| Dress code headline, swatches, her/him/avoid | `dressCode` |
 | Letter text | `letter` |
 | RSVP endpoint and "reply by" date | `rsvp` |
 | Music, opening film and stills | `media` |
@@ -46,7 +45,7 @@ Every visual has a **coded version** (velvet petals, wax seals, paper, foil, pho
 2. Drop them into **`artwork-inbox/`**. This folder is private and git-ignored.
 3. Run `npm run art -- --apply`. It compresses each file into `public/images/` and fills in the matching `artwork` slots in the config.
 
-Real photos (venue, couple, outfits) get a gentle warm tone so they sit in the palette. A track named `theme.mp3` in the inbox becomes the background music.
+Real photos (venue, couple) get a gentle warm tone so they sit in the palette. A track named `theme.mp3` in the inbox becomes the background music.
 
 ## RSVP → Google Sheets
 
@@ -67,8 +66,8 @@ src/
   config/        eventConfig.ts (all content) · meta.ts (title + sharing tags)
   components/
     opening/     Cover (seal) · OpeningFilm (video, stage, skip, replay) · StageText · WaxSeal
-    sections/    Letter · ScratchDate · MarkTheDay · Timeline · Venue · DressCode · RSVP · Ticket · SeeYouThere · Closing
-    art/         Artwork slots + coded fallbacks (EnvelopeFlower, VelvetFlower, LetterCard, SealArt, Textures…)
+    sections/    Letter · ScratchDate · MarkTheDay · Timeline · Venue · RSVP · Ticket · SeeYouThere (final page)
+    art/         Artwork slots + coded fallbacks (EnvelopeFlower, LetterCard, SealArt, Textures…)
     ui/          SectionHeader · ArchFrame · AddToCalendar · MusicToggle · Confetti · Icons
   hooks/         countdown, scroll progress, glitter, reduced motion, scroll lock
   utils/         dates, calendar (.ics + Google), RSVP client, ticket → PNG, confetti, music
