@@ -4,7 +4,7 @@ import Letter from "./components/sections/Letter";
 import MarkTheDay from "./components/sections/MarkTheDay";
 import RSVP from "./components/sections/RSVP";
 import ScratchDate from "./components/sections/ScratchDate";
-import SeeYouThere from "./components/sections/SeeYouThere";
+import Closing from "./components/sections/Closing";
 import Timeline from "./components/sections/Timeline";
 import Venue from "./components/sections/Venue";
 import Confetti from "./components/ui/Confetti";
@@ -36,7 +36,7 @@ export default function App() {
         <Timeline />
         <Venue />
         <RSVP />
-        <SeeYouThere onReplay={replay} />
+        <Closing onReplay={replay} />
       </main>
 
       <MusicToggle visible={started} />

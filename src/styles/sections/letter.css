@@ -111,7 +111,7 @@
 
 .lt__greet {
   margin-bottom: 10px;
-  font: 400 clamp(19px, 6.8cqw, 24px)/1.2 var(--serif);
+  font: 400 clamp(12.5px, 4.1cqw, 14.5px)/1.55 var(--serif);
   color: var(--leather);
   text-wrap: balance;
 }
@@ -130,12 +130,12 @@
 }
 
 .lt__signoff {
-  font: 400 clamp(13px, 4.2cqw, 15px)/1.3 var(--serif);
+  font: 400 clamp(12.5px, 4.1cqw, 14.5px)/1.55 var(--serif);
   color: var(--leather);
 }
 
 .lt__families {
-  font: 400 clamp(17px, 5.6cqw, 20px)/1.3 var(--serif);
+  font: 400 clamp(12.5px, 4.1cqw, 14.5px)/1.55 var(--serif);
   color: var(--leather);
   text-wrap: balance;
 }

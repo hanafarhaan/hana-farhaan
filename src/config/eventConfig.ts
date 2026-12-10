@@ -129,7 +129,7 @@ export const eventConfig: EventConfig = {
   },
 
   rsvp: {
-    endpoint: "", // TBC: paste the Apps Script Web App URL (see apps-script/SETUP.md)
+    endpoint: "https://script.google.com/macros/s/AKfycbxqAgCDk2_Pj4T6sPnz4IAMCj98Hd1QnpFImVcCWfjN3w76avG9MZf1O5NsJ0y68Z8L/exec",
     replyBy: "",
   },
 
@@ -153,7 +153,7 @@ export const eventConfig: EventConfig = {
     letterPaper: "", // images/letter-paper.webp
     goldFoil: "", // images/gold-foil.webp
     venuePhoto: "images/venue.webp",
-    couplePhoto: "images/couple.webp",
+    couplePhoto: "",
     shareImage: "og-image.jpg",
   },
 

@@ -1,32 +1,32 @@
-/* ---------- Final page (cream): photo, thank-you, names, date, venue, Alhamdulillah, replay ---------- */
+/* ---------- Final page (cream): velvet rose, thank-you, names, date, venue, Alhamdulillah, replay ---------- */
 
 .end {
   padding-bottom: calc(var(--sec) + env(safe-area-inset-bottom, 0px));
 }
 
-.end__photo {
-  position: relative;
-  width: min(100%, 300px);
-  margin: 0 auto 64px;
+.end__flower {
+  width: min(80%, 300px);
+  margin: 0 auto 28px;
 }
 
-.end__photo .arch {
+/* The rose sways gently from its base. */
+.end__svg {
+  display: block;
   width: 100%;
+  height: auto;
+  transform-origin: 50% 88%;
+  will-change: transform;
+  filter: drop-shadow(0 18px 22px rgba(60, 8, 18, 0.28));
+  animation: sway 7s ease-in-out infinite alternate;
 }
 
-.end .arch--outer {
-  border-color: var(--gold);
-}
-
-/* Seal overlapping the bottom edge of the photo (beats the generic span.seal-art rule). */
-.end__photo > .end__seal {
-  position: absolute;
-  left: 50%;
-  bottom: 34px;
-  z-index: 2;
-  width: 92px;
-  transform: translate(-50%, 50%);
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+@keyframes sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
 }
 
 .end__thanks {

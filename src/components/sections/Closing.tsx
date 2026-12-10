@@ -1,26 +1,15 @@
 import { eventConfig as c } from "../../config/eventConfig";
 import { dateOrdinalWeekday } from "../../utils/dates";
 import { reveal } from "../../utils/reveal";
-import Artwork from "../art/Artwork";
-import PhotoPlaceholder from "../art/PhotoPlaceholder";
-import SealArt from "../art/SealArt";
-import ArchFrame from "../ui/ArchFrame";
+import VelvetFlower from "../art/VelvetFlower";
 
-/** The final page: couple photo with the seal, thank-you, names, date, venue, Alhamdulillah and a replay link. */
-export default function SeeYouThere({ onReplay }: { onReplay: () => void }) {
+/** The final page: the velvet rose, thank-you, names, date, venue, Alhamdulillah and a replay link. */
+export default function Closing({ onReplay }: { onReplay: () => void }) {
   return (
     <section className="sec s-cream end" aria-labelledby="end-title">
       <div className="sec__in">
-        <div className="end__photo">
-          <ArchFrame variant="outer">
-            <Artwork
-              slot="couplePhoto"
-              alt={`${c.bride} and ${c.groom}`}
-              className="arch__img"
-              fallback={<PhotoPlaceholder kind="monogram" />}
-            />
-          </ArchFrame>
-          <SealArt palette="ivory" className="end__seal" />
+        <div className="end__flower rv" ref={reveal}>
+          <VelvetFlower className="end__svg" />
         </div>
 
         <div className="end__text rv" ref={reveal}>
