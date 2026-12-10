@@ -195,7 +195,7 @@
   flex: none;
 }
 
-/* ---------- Music + skip ---------- */
+/* ---------- Music ---------- */
 
 .music {
   position: fixed;
@@ -264,37 +264,6 @@
   50% {
     height: 14px;
   }
-}
-
-.skip {
-  position: fixed;
-  left: 50%;
-  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
-  z-index: 110;
-  transform: translateX(-50%);
-  min-height: 40px;
-  min-width: 88px;
-  padding: 0 calc(22px - 0.15em) 0 calc(22px + 0.15em);
-  border-radius: 999px;
-  border: 1px solid rgba(217, 191, 138, 0.55);
-  background: rgba(10, 2, 4, 0.5);
-  color: rgba(255, 241, 207, 0.92);
-  font: 500 11px/1 var(--serif);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.5s ease,
-    visibility 0s linear 0.5s;
-}
-
-.skip.is-on {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.5s ease;
 }
 
 /* ---------- Effects layers ---------- */

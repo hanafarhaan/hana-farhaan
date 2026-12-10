@@ -102,7 +102,7 @@ export const eventConfig: EventConfig = {
 
   venue: {
     name: "Mukta, Chamara Vajra",
-    address: "Jayamahal Main Rd, Bengaluru, Karnataka 560006",
+    address: "Gate F, Mukta, Chamara Vajra, Jayamahal Main Rd, Bengaluru, Karnataka 560006",
     city: "Bengaluru",
     mapsUrl:
       "https://www.google.com/maps/place/Mukta/@13.0027204,77.5925954,17z/data=!3m1!4b1!4m6!3m5!1s0x3bae170fb6b434ef:0xb104e38d14592e06!8m2!3d13.0027204!4d77.5925954!16s%2Fg%2F11h1rbkfnv",
@@ -124,7 +124,7 @@ export const eventConfig: EventConfig = {
     body:
       "With hearts full of gratitude to Allah, we are delighted to share that Hana and Farhaan are getting engaged. " +
       "We would be honoured to celebrate this blessed beginning with the people dearest to us. " +
-      "Your presence and duas would mean the world to us.",
+      "Your presence and duas would mean a lot to us.",
     signOff: "With love,",
   },
 
@@ -141,7 +141,7 @@ export const eventConfig: EventConfig = {
   media: {
     openingVideo: "videos/opening.mp4",
     openingStage: "videos/opening-stage.jpg",
-    music: "", // "music/theme.mp3" once supplied
+    music: "music/theme.mp3",
   },
 
   artwork: {

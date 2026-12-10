@@ -77,14 +77,6 @@ const OpeningFilm = forwardRef<OpeningHandle, Props>(function OpeningFilm({ onSt
     if (played) played.catch(fallBackToStill);
   };
 
-  const skip = () => {
-    if (phase === "cover") {
-      music.start();
-      onStart();
-    }
-    fallBackToStill();
-  };
-
   useImperativeHandle(
     ref,
     () => ({
@@ -128,7 +120,6 @@ const OpeningFilm = forwardRef<OpeningHandle, Props>(function OpeningFilm({ onSt
   }, [phase, videoHidden]);
 
   const sealState: SealState = phase === "cover" ? "idle" : phase === "loading" ? "loading" : "opening";
-  const skippable = phase === "cover" || phase === "loading" || phase === "playing";
 
   return (
     <>
@@ -173,16 +164,6 @@ const OpeningFilm = forwardRef<OpeningHandle, Props>(function OpeningFilm({ onSt
       <span id="after-top" aria-hidden="true" />
 
       <Cover state={sealState} onOpen={open} />
-
-      <button
-        type="button"
-        className={`skip ${skippable ? "is-on" : ""}`}
-        onClick={skip}
-        tabIndex={skippable ? 0 : -1}
-        aria-hidden={!skippable}
-      >
-        Skip
-      </button>
     </>
   );
 });

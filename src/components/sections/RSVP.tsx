@@ -35,7 +35,7 @@ function doneCopy(reply: StoredReply) {
     };
   return {
     title: `We’ll miss you, ${first}`,
-    body: "Thank you for letting us know. Your duas and good wishes mean the world to us.",
+    body: "Thank you for letting us know. Your duas and good wishes mean a lot to us.",
   };
 }
 
